@@ -1,0 +1,7 @@
+interface:
+  display_name: "Analog Simulation Metrics"
+  short_description: "Extract compact analog simulation specs from logs, waveforms, and ADE runs."
+  default_prompt: "Use $analog-simulation-metrics to extract compact spec metrics from my analog simulation results."
+
+policy:
+  allow_implicit_invocation: true
