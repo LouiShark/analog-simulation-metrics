@@ -22,7 +22,41 @@ Most sizing decisions only need a few numbers: DC gain, UGF, phase margin, power
 - `scripts/metric_sampler.py`: a small Python helper for extracting compact JSON metrics from Spectre logs or CSV AC data.
 - `agents/openai.yaml`: optional UI metadata for Codex.
 
-## Example
+## Examples
+
+### Successful AC Metric Extraction
+
+Parse exported AC data:
+
+```powershell
+python scripts/metric_sampler.py ac-csv ac.csv --freq freq --mag gain_db --phase phase_deg
+```
+
+Example CSV:
+
+```csv
+freq,gain_db,phase_deg
+1,72.8,-0.1
+1000000,40.2,-72.4
+100000000,0.0,-118.5
+1000000000,-22.6,-171.0
+```
+
+Example output:
+
+```json
+{
+  "analysis": "ac-csv",
+  "status": "ok",
+  "metrics": {
+    "dc_gain_db": 72.8,
+    "phase_at_ugf_deg": -118.5,
+    "unity_gain_frequency_hz": 100000000.0
+  }
+}
+```
+
+### STB Failure Diagnosis
 
 Parse a Spectre STB log:
 
@@ -43,12 +77,6 @@ Example output:
   },
   "diagnosis": "Spectre reported positive-feedback instability: phase crosses 0 deg while |loopGain| > 1."
 }
-```
-
-Parse exported AC data:
-
-```powershell
-python scripts/metric_sampler.py ac-csv ac.csv --freq freq --mag gain_db --phase phase_deg
 ```
 
 ## Installation
